@@ -1,0 +1,50 @@
+{"name": "test_00000", "pred": "( 4 2 9 - 5 ) \\times 2 = 8 4 8", "gt": "( 4 2 9 - 5 ) \\times 2 = 8 4 8", "exact": true}
+{"name": "test_00001", "pred": "2025 > 1002", "gt": "2 0 2 5 ) > ( 1 0 0 2", "exact": false}
+{"name": "test_00002", "pred": "1 2 + 3 x + 3 + 2 x + 6 + x ^ { 2 } + 2 x - 3 = 0", "gt": "1 2 + 3 x - 3 + 2 x + 6 + x ^ { 2 } + 2 x - 3 = 0", "exact": false}
+{"name": "test_00003", "pred": "6 4 a + 1 2 + 4 = 0 .", "gt": "6 4 a + 1 2 + 4 = 0", "exact": false}
+{"name": "test_00004", "pred": "3 x - 4 = 0", "gt": "3 x - 4 = 0", "exact": true}
+{"name": "test_00005", "pred": "\\leq a_7^{\\ell_0}", "gt": "S _ { a } > S _ { b }", "exact": false}
+{"name": "test_00006", "pred": "D F \\cdot A C = D E \\cdot A G", "gt": "D F \\cdot A C = D E \\cdot A G", "exact": true}
+{"name": "test_00007", "pred": "A 2 2 6 - 5 0 \\times 3 \\div 4", "gt": "A 2 2 6 - 5 0 \\times 3 \\div 4", "exact": true}
+{"name": "test_00008", "pred": "x = 1 y = 2 5", "gt": "x = 1 y = 2 5", "exact": true}
+{"name": "test_00009", "pred": "\\frac { E P } { C E } = \\frac { A B } { A C } = \\frac { 4 } { 5 }", "gt": "\\frac { E P } { C E } = \\frac { A B } { A C } = \\frac { 4 } { 5 }", "exact": true}
+{"name": "test_00010", "pred": "4 8 + 1 3 9 + 1 4 6 + 1 5 3 + 1 5 6 + 1 4 9 ) \\div 6 = 1 4 8 . 5 ( c m )", "gt": "4 8 + 1 3 9 + 1 4 6 + 1 5 3 + 1 5 6 + 1 4 9 ) \\div 6 = 1 4 8 . 5 ( c m )", "exact": true}
+{"name": "test_00011", "pred": "\\frac { 3 } { 2 } p = \\frac { 1 5 } { 2 }", "gt": "\\frac { 3 } { 2 } O P = \\frac { 1 5 } { 2 }", "exact": false}
+{"name": "test_00012", "pred": "[ 2 \\div 3 . 4 . 5 ] = 6 0", "gt": "[ 2 , 3 , 4 , 5 ] = 6 0", "exact": false}
+{"name": "test_00013", "pred": "E(x) = \\frac{|k\\theta|}{\\theta}", "gt": "E ( x ) = \\frac { 1 6 8 } { 8 1 }", "exact": false}
+{"name": "test_00014", "pred": "3 x - \\frac { 1 } { 2 } = 6 x - 3 \\frac { 3 } { 4 }", "gt": "3 x - \\frac { 1 } { 2 } = 6 x - 3 \\frac { 5 } { 4 }", "exact": false}
+{"name": "test_00015", "pred": "- 4 < m \\leq - \\frac { 4 } { 3 }", "gt": "- 4 < m \\leq - \\frac { 4 } { 3 }", "exact": true}
+{"name": "test_00016", "pred": "\\angle E K G = 6 0 ^ { \\circ }", "gt": "\\angle E K G = 6 0 ^ { \\circ }", "exact": true}
+{"name": "test_00017", "pred": "\\frac { 1 2 } { 1 5 } - x = \\frac { 1 0 } { 1 5 } + \\frac { 1 2 } { 1 5 }", "gt": "\\frac { L ^ { 2 } } { 1 5 } - x = \\frac { 1 0 } { 1 5 } + \\frac { 1 2 } { 1 5 }", "exact": false}
+{"name": "test_00018", "pred": "\\mathbf{BN} = \\frac{1}{2} \\mathbf{AB} = \\frac{13}{2}", "gt": "B N = \\frac { 1 } { 2 } A B = \\frac { 1 3 } { 2 }", "exact": false}
+{"name": "test_00019", "pred": "b = 0 : N = 1 7 9", "gt": "b = 0 : N = 1 7 9", "exact": true}
+{"name": "test_00020", "pred": "\\angle A O M = \\frac { 1 } { 2 } \\angle A O D = 4 5 ^ { \\circ }", "gt": "\\angle A O M = \\frac { 1 } { 2 } \\angle A O D = 4 5 ^ { \\circ }", "exact": true}
+{"name": "test_00021", "pred": "S _ { \\square A B C D } = \\frac { 1 } { 2 } B C \\times A C = \\frac { 1 } { 2 } \\times 8 \\times 6 = 2 4 c m ^ { 2 }", "gt": "S _ { \\square A B C D } = \\frac { 1 } { 2 } B C \\times A C = \\frac { 1 } { 2 } \\times 8 \\times 6 = 2 4 c m ^ { 2 }", "exact": true}
+{"name": "test_00022", "pred": "S ^ { 2 } = 3 ^ { 2 } \\pi - \\frac { 1 } { 2 } \\times 6 \\times 6 = 9 \\pi - 1 8", "gt": "S _ { 2 } = 3 ^ { 2 } \\pi - \\frac { 1 } { 2 } \\times 6 \\times 6 = 9 \\pi - 1 8", "exact": false}
+{"name": "test_00023", "pred": "37", "gt": "3 7", "exact": true}
+{"name": "test_00024", "pred": "x_4 = \\sqrt{5}", "gt": "x _ { 1 } = \\sqrt { 5 }", "exact": false}
+{"name": "test_00025", "pred": "b = \\frac { 1 } { 3 }", "gt": "b = \\frac { 1 } { 3 }", "exact": true}
+{"name": "test_00026", "pred": "m = 0 , n = \\frac { 1 } { 2 }", "gt": "m = 0 , n = 1", "exact": false}
+{"name": "test_00027", "pred": "1545 + 5 = 550", "gt": "5 4 5 + 5 = 5 5 0", "exact": false}
+{"name": "test_00028", "pred": "\\angle ADC = \\angle ADB = 90^\\circ", "gt": "\\angle A D C = \\angle A D B = 9 0 ^ { \\circ }", "exact": false}
+{"name": "test_00029", "pred": "x = 1 \\times 3 6", "gt": "x = 1 \\times 3 6", "exact": true}
+{"name": "test_00030", "pred": "8 4 8 - 7 9 1 = 5 7", "gt": "8 4 8 - 7 9 1 = 5 7", "exact": true}
+{"name": "test_00031", "pred": "\\cos C = \\frac { CH } { PC } = \\frac { 4 } { 5 }", "gt": "\\cos C = \\frac { C H } { P C } = \\frac { 4 } { 5 }", "exact": true}
+{"name": "test_00032", "pred": "= - 1 - \\frac { 1 } { 2 }", "gt": "= - 1 - \\frac { 1 } { 2 }", "exact": true}
+{"name": "test_00033", "pred": "1 0 , 1 2 2 4 5 8 1 1 1 7 2 4 3 6", "gt": "1 0 1 1 2 2 4 5 8 1 1 1 7 2 4 3 6", "exact": false}
+{"name": "test_00034", "pred": "\\frac { \\pi } { 2 } < 3 B < \\pi", "gt": "\\frac { \\pi } { 2 } < 3 B < \\pi", "exact": true}
+{"name": "test_00035", "pred": "C = \\sqrt { A B ^ { 2 } - A C ^ { 2 } } = \\sqrt { 1 0 0 - 6 4 } = 6", "gt": "C : \\sqrt { A B ^ { 2 } - A C ^ { 2 } } = \\sqrt { 1 0 0 - 6 4 } = 6", "exact": false}
+{"name": "test_00036", "pred": "x \\div 5 \\cdots 1", "gt": "x \\div 5 \\cdots 1", "exact": true}
+{"name": "test_00037", "pred": "= \\frac { 1 5 } { 1 7 }", "gt": "= \\frac { 1 5 } { 1 7 }", "exact": true}
+{"name": "test_00038", "pred": "\\sin \\alpha = \\frac { s } { 2 }", "gt": "\\sin A = \\frac { s } { 2 }", "exact": false}
+{"name": "test_00039", "pred": "\\Delta A D B \\cong \\Delta A E C ( S A S )", "gt": "\\Delta A D B \\cong \\Delta A E C ( S A S )", "exact": true}
+{"name": "test_00040", "pred": "2.1", "gt": "\\cdot 2 1", "exact": false}
+{"name": "test_00041", "pred": "x - 0 . 2 5 = \\frac { 1 } { 3 }", "gt": "x - 0 . 2 5 = \\frac { 1 } { 3 }", "exact": true}
+{"name": "test_00042", "pred": "x < \\frac { 5 + \\sqrt { 1 5 } } { 2 }", "gt": "x < \\frac { 5 + \\sqrt { 1 5 } } { 2 }", "exact": true}
+{"name": "test_00043", "pred": "3 n = 1 1 1", "gt": "3 n = 1 1 1", "exact": true}
+{"name": "test_00044", "pred": "+ C _ { 6 } ^ { 2 } + C _ { 6 } ^ { 2 } ( - \\sqrt { 2 } ) + C _ { 6 } ^ { 2 } ( - \\sqrt { 2 } ) ^ { 3 } + C _ { 6 } ^ { 2 } ( - \\sqrt { 2 } ) ^ { 4 } + C _ { 6 } ^ { 2 } ( - \\sqrt { 2 } ) ^ { 5 }", "gt": "+ C _ { 6 } ^ { 0 } + C _ { 6 } ^ { 1 } ( - \\sqrt { x } ) + C _ { 6 } ^ { 2 } ( - \\sqrt { x } ) ^ { 2 } + C _ { 6 } ^ { 3 } ( - \\sqrt { x } ) ^ { 3 } + C _ { 6 } ^ { 4 } ( - \\sqrt { x } ) ^ { 4 } + C _ { 6 } ^ { 5 } ( - \\sqrt { x }", "exact": false}
+{"name": "test_00045", "pred": "AB = 2 \\sqrt{5}", "gt": "A B = 2 \\sqrt { 5 }", "exact": true}
+{"name": "test_00046", "pred": "2 \\times 7 0 + 3 \\times 2 1 + 4 \\times 1 5 = 2 6 3 .", "gt": "2 \\times 7 0 + 3 \\times 2 1 + 4 \\times 1 5 = 2 6 3", "exact": false}
+{"name": "test_00047", "pred": "y = a ( x + 1 ) ^ { 2 } + b", "gt": "y = a ( x + 1 ) ^ { 2 } + k", "exact": false}
+{"name": "test_00048", "pred": "B A \\pm 6 \\pm 6 \\sqrt { 3 } ) 1 2 m", "gt": "B A = ( 6 + 6 \\sqrt { 3 } ) k m", "exact": false}
+{"name": "test_00049", "pred": "= \\frac { 3 } { 3 6 } + \\frac { 1 5 6 } { 3 6 } + \\frac { 1 5 3 } { 3 6 } + \\frac { 1 9 3 } { 3 6 } + \\frac { 1 4 3 } { 3 6 }", "gt": "= \\frac { 3 } { 3 6 } + \\frac { 1 5 6 } { 3 6 } + \\frac { 1 5 3 } { 3 6 } + \\frac { 1 9 3 } { 3 6 } + \\frac { 1 4 3 } { 3 6 }", "exact": true}

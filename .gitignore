@@ -1,0 +1,20 @@
+# Datasets & HuggingFace cache
+data/
+test_photos/
+
+# Model weights & checkpoints
+checkpoints/
+qwen_lora/checkpoints/
+.keras_home/
+
+# Large generated logs & HTML review dashboards
+output.txt
+qwen_lora/output.txt
+*.html
+
+# Local DB & Python cache
+equations.db
+__pycache__/
+*.py[cod]
+.venv/
+.env

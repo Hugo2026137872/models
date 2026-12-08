@@ -1,0 +1,10 @@
+{"name": "test_00000", "pred": "( 4 2 9 - 5 ) \\times 2 = 8 4 8", "gt": "( 4 2 9 - 5 ) \\times 2 = 8 4 8", "exact": true}
+{"name": "test_00001", "pred": "2 0 2 5 ) > ( 1 0 0 2", "gt": "2 0 2 5 ) > ( 1 0 0 2", "exact": true}
+{"name": "test_00002", "pred": "1 2 + 3 x - 3 + 2 x + 6 + x ^ { 2 } + 2 x - 3 = 0", "gt": "1 2 + 3 x - 3 + 2 x + 6 + x ^ { 2 } + 2 x - 3 = 0", "exact": true}
+{"name": "test_00003", "pred": "6 4 a + 1 2 + 4 = 0 .", "gt": "6 4 a + 1 2 + 4 = 0", "exact": false}
+{"name": "test_00004", "pred": "3 x - 4 = 0", "gt": "3 x - 4 = 0", "exact": true}
+{"name": "test_00005", "pred": "S _ { a } > S _ { b }", "gt": "S _ { a } > S _ { b }", "exact": true}
+{"name": "test_00006", "pred": "D F \\cdot A C = D E \\cdot A G", "gt": "D F \\cdot A C = D E \\cdot A G", "exact": true}
+{"name": "test_00007", "pred": "A 2 2 6 - 5 0 \\times 3 \\div 4", "gt": "A 2 2 6 - 5 0 \\times 3 \\div 4", "exact": true}
+{"name": "test_00008", "pred": "x = 1 y = 2 5", "gt": "x = 1 y = 2 5", "exact": true}
+{"name": "test_00009", "pred": "\\frac { E P } { C E } = \\frac { A B } { A C } = \\frac { 4 } { 5 }", "gt": "\\frac { E P } { C E } = \\frac { A B } { A C } = \\frac { 4 } { 5 }", "exact": true}

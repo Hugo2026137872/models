@@ -1,0 +1,31 @@
+{"name": "IMG_20261028_223248.jpg", "pred": "\\frac { d ^ { 2 } u } { \\partial x ^ { 2 } } + a x", "gt": "\\frac { \\partial ^ { 2 } u } { \\partial x ^ { 2 } } + 2 x", "exact": false}
+{"name": "IMG_20261104_115822.jpg", "pred": "C ( \\pi )", "gt": "\\tilde { c } ( \\Pi )", "exact": false}
+{"name": "IMG_20261104_115827.jpg", "pred": "C O _ { 2 } ^ { 2 }", "gt": "c o s ^ { 2 }", "exact": false}
+{"name": "IMG_20261104_115834.jpg", "pred": "n 1 + 1 = m ^ { 2 }", "gt": "n ! + 1 = m ^ { 2 }", "exact": false}
+{"name": "IMG_20261104_115851.jpg", "pred": "V \\rightarrow V + \\Delta + \\Delta", "gt": "V \\rightarrow V + \\Lambda + \\overline { \\Lambda }", "exact": false}
+{"name": "IMG_20261104_115858.jpg", "pred": "\\tilde { A } 8", "gt": "\\tilde { A } _ { 8 }", "exact": false}
+{"name": "IMG_20261104_115902.jpg", "pred": "N = \\frac { 6 } { b w P C ^ { 3 } } ( C 3 )", "gt": "N = \\frac { f } { ( \\hbar \\omega \\beta _ { c } ) ^ { 3 } } \\zeta ( 3 )", "exact": false}
+{"name": "IMG_20261104_115909.jpg", "pred": "\\sum _ { i = 1 } ^ { \\infty } m ^ { i } = \\{ o \\}", "gt": "\\bigcap _ { i = 1 } ^ { \\infty } m ^ { i } = \\{ 0 \\}", "exact": false}
+{"name": "IMG_20261104_115912.jpg", "pred": "0 = [ 9 1 0 ]", "gt": "U = ( \\begin { m a t r i x } 0 & 1 \\\\ 1 & 0 \\end { m a t r i x } )", "exact": false}
+{"name": "IMG_20261104_115921.jpg", "pred": "( \\frac { 5 } { 1 } ) = 1 \\times \\frac { 5 } { 1 } = 5", "gt": "( \\begin { m a t r i x } 5 \\\\ 1 \\end { m a t r i x } ) = 1 \\times \\frac { 5 } { 1 } = 5", "exact": false}
+{"name": "IMG_20261104_115924.jpg", "pred": "P ( a ) \\frac { 1 } { \\sqrt { 1 - \\frac { a ^ { 2 } } { 9 . 4 } } }", "gt": "\\rho ( u ) = \\frac { 1 } { \\sqrt { 1 - \\frac { u ^ { 4 } } { r ^ { 4 } } } }", "exact": false}
+{"name": "IMG_20261104_120617.jpg", "pred": "B = \\frac { \\partial f } { \\partial y }", "gt": "\\beta = \\frac { \\partial f } { \\partial y }", "exact": false}
+{"name": "IMG_20261104_120619.jpg", "pred": "- 2 \\int E d R", "gt": "- 2 \\int E d l", "exact": false}
+{"name": "IMG_20261104_120626.jpg", "pred": "N \\int B d S = L I", "gt": "N \\int B d S = L I", "exact": true}
+{"name": "IMG_20261104_120629.jpg", "pred": "- \\sqrt { x }", "gt": "- \\sqrt { x }", "exact": true}
+{"name": "IMG_20261104_120634.jpg", "pred": "[ ( n : = x + 1 ) * ]", "gt": "[ ( n : = n + 1 ) * ]", "exact": false}
+{"name": "IMG_20261104_120636.jpg", "pred": "M = [ \\frac { 1 } { - 1 0 } ]", "gt": "M = [ \\begin { m a t r i x } 0 & 1 \\\\ - 1 & 0 \\end { m a t r i x } ]", "exact": false}
+{"name": "IMG_20261104_120642.jpg", "pred": "\\Delta x = \\frac { 1 } { k } \\frac { \\partial f ( x ) } { \\partial x }", "gt": "\\Delta \\alpha = \\frac { 1 } { K } \\frac { \\partial \\phi ( x ) } { \\partial x }", "exact": false}
+{"name": "IMG_20261104_120644.jpg", "pred": "u ^ { \\prime } ( t ) = \\Delta p u ( t )", "gt": "u ^ { \\prime } ( t ) = \\Delta _ { D } u ( t )", "exact": false}
+{"name": "IMG_20261104_120649.jpg", "pred": "[ \\frac { 3 } { 6 } \\frac { 4 } { 7 } \\frac { 5 } { 7 } ]", "gt": "[ \\begin { m a t r i x } 3 & 4 & 5 \\\\ 4 & 7 \\\\ 6 \\end { m a t r i x } ]", "exact": false}
+{"name": "IMG_20261104_120655.jpg", "pred": "\\frac { 1 } { x _ { 1 } } + \\frac { 1 } { x _ { 3 } } + \\frac { 1 } { x _ { 2 } } = \\frac { 1 } { R 4 }", "gt": "\\frac { 1 } { r _ { 1 } } + \\frac { 1 } { r _ { 3 } } + \\frac { 1 } { r _ { 2 } } = \\frac { 1 } { R _ { 4 } }", "exact": false}
+{"name": "IMG_20261104_121837.jpg", "pred": "\\overline { 2 0 } = 2 \\cdot \\frac { 1 } { 2 }", "gt": "\\overline { r _ { 0 } } = r \\cdot \\hat { r }", "exact": false}
+{"name": "IMG_20261104_121854.jpg", "pred": "m - 2 x < - 1", "gt": "m - 2 r < - 1", "exact": false}
+{"name": "IMG_20261104_121859.jpg", "pred": "\\int _ { A } P _ { A } d A = 1", "gt": "\\int _ { A } P _ { A } d A = 1", "exact": true}
+{"name": "IMG_20261104_121923.jpg", "pred": "\\sqrt { n } \\in z", "gt": "\\sqrt { n } \\in \\mathbb { Z }", "exact": false}
+{"name": "IMG_20261104_121934.jpg", "pred": "A = \\pi - A ^ { \\prime }", "gt": "A = \\pi - A ^ { \\prime }", "exact": true}
+{"name": "IMG_20261104_121938.jpg", "pred": "H = \\lambda + \\lambda + \\frac { 1 } { 2 }", "gt": "H = \\hat { a } ^ { \\dagger } \\hat { a } + \\frac { 1 } { 2 }", "exact": false}
+{"name": "IMG_20261104_121943.jpg", "pred": "N _ { 0 } - N _ { 1 } + N _ { 2 }", "gt": "N _ { 0 } - N _ { 1 } + N _ { 2 }", "exact": true}
+{"name": "IMG_20261104_121952.jpg", "pred": "E ( H ) = \\Lambda H", "gt": "F _ { - } ( H ) = \\overline { \\bigwedge ^ { * } H }", "exact": false}
+{"name": "IMG_20261104_122014.jpg", "pred": "\\frac { 1 } { 6 } + \\frac { 1 } { 6 } + \\frac { 1 } { 6 } = \\frac { 1 } { 2 }", "gt": "\\frac { 1 } { 6 } + \\frac { 1 } { 6 } + \\frac { 1 } { 6 } = \\frac { 1 } { 2 }", "exact": true}
+{"name": "IMG_20261104_122028.jpg", "pred": "\\frac { \\partial P ( x , t ) } { \\partial t } = c \\frac { \\partial ^ { 2 } P } { \\partial x ^ { 2 } }", "gt": "\\frac{\\partial P(x,t)}{\\partial t}=c\\frac{\\partial^{2}P}{\\partial x^{2}}", "exact": true}

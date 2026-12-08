@@ -1,0 +1,14 @@
+data/
+checkpoints/
+qwen_lora/checkpoints/
+test_photos/
+.git/
+.keras_home/
+__pycache__/
+*.pyc
+*.html
+*.jsonl
+*.png
+*.txt
+.venv/
+venv/

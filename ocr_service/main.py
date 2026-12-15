@@ -176,7 +176,7 @@ class KerasOcrBackend(BaseOcrBackend):
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         with open(self.vocab_path, "r", encoding="utf-8") as f:
             self.vocab = json.load(f)
-        self.model = keras.models.load_model(self.model_path, compile=False)
+        self.model = keras.models.load_model(self.model_path, compile=False, safe_mode=True)
         self.adapter = self.model_path
 
         # Warm up CUDA/cuDNN kernels once per worker at startup

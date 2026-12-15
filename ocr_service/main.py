@@ -16,6 +16,8 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 import numpy as np
 from PIL import Image, ImageOps
 
+Image.MAX_IMAGE_PIXELS = int(os.getenv("OCR_MAX_IMAGE_PIXELS", "25000000"))
+
 OCR_DIR = Path(__file__).resolve().parent
 ROOT = OCR_DIR.parent
 if str(ROOT) not in sys.path:
@@ -315,8 +317,10 @@ async def predict(
     try:
         with Image.open(io.BytesIO(raw)) as img:
             pil_img = ImageOps.exif_transpose(img).convert("RGB")
+    except Image.DecompressionBombError as exc:
+        raise HTTPException(status_code=400, detail="Image resolution exceeds safety limit.") from exc
     except Exception as exc:
-        raise HTTPException(status_code=400, detail=f"Invalid image file: {exc}") from exc
+        raise HTTPException(status_code=400, detail="Invalid image file.") from exc
 
     t0 = time.perf_counter()
     async with _infer_lock:

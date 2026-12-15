@@ -73,7 +73,8 @@ def beam_search_decode(
     max_length: int = 160,
     length_penalty: float = 0.0,
     ban_ids: Optional[List[int]] = None,
-) -> str:
+    return_details: bool = False,
+):
     if not isinstance(models, (list, tuple)):
         models = [models]
     inverse_vocab = {int(idx): tok for tok, idx in vocab.items()}
@@ -107,8 +108,25 @@ def beam_search_decode(
             model_lps.append(log_probs.mean(axis=1))
         return np.mean(model_lps, axis=0)
 
+    def _format_output(seq: List[int], step_lps: List[float]):
+        pred_str = "".join(inverse_vocab[t] for t in seq[1:])
+        if not return_details:
+            return pred_str
+        mean_lp = float(np.mean(step_lps)) if step_lps else -999.0
+        min_lp = float(np.min(step_lps)) if step_lps else -999.0
+        details = {
+            "mean_logprob": mean_lp,
+            "min_logprob": min_lp,
+            "mean_prob": float(np.exp(mean_lp)) if step_lps else 0.0,
+            "min_prob": float(np.exp(min_lp)) if step_lps else 0.0,
+            "has_unk": "<UNK>" in pred_str,
+            "num_tokens": len(seq) - 1,
+        }
+        return pred_str, details
+
     if beam_size <= 1:
         seq = [bos_id]
+        step_lps: List[float] = []
         for _ in range(max_length - 1):
             dec = np.asarray([seq], dtype=np.int32)
             lp = _avg_log_probs(dec)
@@ -116,9 +134,10 @@ def beam_search_decode(
             if next_id == eos_id:
                 break
             seq.append(next_id)
-        return "".join(inverse_vocab[t] for t in seq[1:])
+            step_lps.append(float(lp[0, next_id]))
+        return _format_output(seq, step_lps)
 
-    beams = [([bos_id], 0.0, False)]
+    beams = [([bos_id], 0.0, False, [])]
     for _ in range(max_length - 1):
         active = [b for b in beams if not b[2]]
         if not active:
@@ -128,15 +147,16 @@ def beam_search_decode(
         log_probs = _avg_log_probs(dec_batch)
 
         candidates = [b for b in beams if b[2]]
-        for row_idx, (seq, score, _) in enumerate(active):
+        for row_idx, (seq, score, _, step_lps) in enumerate(active):
             top_ids = np.argpartition(log_probs[row_idx], -beam_size)[-beam_size:]
             for tok_id in top_ids:
                 tok_id = int(tok_id)
-                new_score = score + float(log_probs[row_idx, tok_id])
+                tok_lp = float(log_probs[row_idx, tok_id])
+                new_score = score + tok_lp
                 if tok_id == eos_id:
-                    candidates.append((seq, new_score, True))
+                    candidates.append((seq, new_score, True, step_lps))
                 else:
-                    candidates.append((seq + [tok_id], new_score, False))
+                    candidates.append((seq + [tok_id], new_score, False, step_lps + [tok_lp]))
 
         def norm_score(item):
             if length_penalty == 0.0:
@@ -148,7 +168,8 @@ def beam_search_decode(
         beams = candidates[:beam_size]
 
     best_seq = beams[0][0]
-    return "".join(inverse_vocab[t] for t in best_seq[1:])
+    best_step_lps = beams[0][3]
+    return _format_output(best_seq, best_step_lps)
 
 
 def normalize_string(s: str) -> str:

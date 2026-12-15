@@ -76,7 +76,13 @@ def encode_png_data_uri(pil_img: Image.Image) -> str:
 
 
 @torch.no_grad()
-def predict_one(model, processor, pil_img: Image.Image, max_new_tokens: int = 192) -> str:
+def predict_one(
+    model,
+    processor,
+    pil_img: Image.Image,
+    max_new_tokens: int = 192,
+    repetition_penalty: float = 1.0,
+) -> str:
     messages = [
         {
             "role": "user",
@@ -88,7 +94,10 @@ def predict_one(model, processor, pil_img: Image.Image, max_new_tokens: int = 19
     ]
     text = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     inputs = processor(text=[text], images=[pil_img], padding=True, return_tensors="pt").to(model.device)
-    gen_ids = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
+    gen_kwargs = {"max_new_tokens": max_new_tokens, "do_sample": False}
+    if repetition_penalty != 1.0:
+        gen_kwargs["repetition_penalty"] = repetition_penalty
+    gen_ids = model.generate(**inputs, **gen_kwargs)
     trimmed = gen_ids[:, inputs["input_ids"].shape[1] :]
     raw_out = processor.batch_decode(trimmed, skip_special_tokens=True)[0]
     return strip_latex_wrappers(raw_out)

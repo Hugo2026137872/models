@@ -24,7 +24,7 @@ Os pedidos chegam primeiro a **4 workers paralelos do Keras**; se o Keras devolv
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | **Keras DenseNet121 + Transformer** | 5.000 teste HME100K | **71.60%** | **86.36%** | **91.68%** | **96.27%** |
 | **Qwen2.5-VL-3B + LoRA** | 5.000 teste HME100K | **69.64%** | **85.42%** | **90.92%** | **96.10%** |
-| **API 2 Níveis em Produção (4× concorrente)** | 1.000 teste HME100K | **70.70%** *(95.7% Keras, 4.3% Qwen)* | **86.60%** | **91.70%** | **96.12%** *(3.09 req/s, 0 erros HTTP)* |
+| **API 2 Níveis em Produção (4× concorrente)** | 5.000 teste HME100K | **72.00%** *(95.9% Keras, 4.1% Qwen)* | **86.70%** | **91.92%** | **96.40%** *(3.07 req/s, 0 erros HTTP)* |
 | **API 2 Níveis em Produção (4× concorrente)** | 50 fotos universitárias | **22.6%** *(24% Keras, 76% Qwen)* | — | — | **70.08%** *(0 erros HTTP)* |
 
 ## Dados e Aumentações (`prepare_hme100k.py`, `augmentations.py`)

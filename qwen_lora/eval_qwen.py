@@ -82,6 +82,7 @@ def predict_one(
     pil_img: Image.Image,
     max_new_tokens: int = 192,
     repetition_penalty: float = 1.0,
+    num_beams: int = 1,
 ) -> str:
     messages = [
         {
@@ -97,6 +98,8 @@ def predict_one(
     gen_kwargs = {"max_new_tokens": max_new_tokens, "do_sample": False}
     if repetition_penalty != 1.0:
         gen_kwargs["repetition_penalty"] = repetition_penalty
+    if num_beams > 1:
+        gen_kwargs["num_beams"] = int(num_beams)
     gen_ids = model.generate(**inputs, **gen_kwargs)
     trimmed = gen_ids[:, inputs["input_ids"].shape[1] :]
     raw_out = processor.batch_decode(trimmed, skip_special_tokens=True)[0]

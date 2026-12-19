@@ -9,6 +9,8 @@ COPY augmentations.py ./augmentations.py
 COPY model.py ./model.py
 COPY predict.py ./predict.py
 COPY qwen_lora/eval_qwen.py ./qwen_lora/eval_qwen.py
+COPY ocr_service/keras_worker.py ./ocr_service/keras_worker.py
+COPY ocr_service/qwen_worker.py ./ocr_service/qwen_worker.py
 COPY ocr_service/main.py ./ocr_service/main.py
 
 ENV PYTHONUNBUFFERED=1 \

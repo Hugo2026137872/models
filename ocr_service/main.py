@@ -295,6 +295,8 @@ class KerasOcrBackend(BaseOcrBackend):
         self.min_workers = max(1, min(int(os.getenv("KERAS_MIN_WORKERS", "1")), 6))
         self.max_workers = max(self.min_workers, min(int(os.getenv("KERAS_MAX_WORKERS", "4")), 6))
         self.idle_timeout_s = max(15, min(int(os.getenv("KERAS_IDLE_TIMEOUT_S", "120")), 3600))
+        self._lifecycle_lock = threading.Lock()
+        self._unloaded = False
         self._pool_lock = threading.Lock()
         self._pool_cond = threading.Condition(self._pool_lock)
         self._slots: list[dict[str, Any]] = []
@@ -408,40 +410,61 @@ class KerasOcrBackend(BaseOcrBackend):
                 pass
 
     def load(self) -> None:
-        with open(self.vocab_path, "r", encoding="utf-8") as f:
-            self.vocab = json.load(f)
-        self.adapter = self.model_path
+        with self._lifecycle_lock:
+            with self._pool_cond:
+                if self._slots:
+                    self.model = True
+                    return
+                self._unloaded = False
+            with open(self.vocab_path, "r", encoding="utf-8") as f:
+                self.vocab = json.load(f)
+            self.adapter = self.model_path
 
-        loaded_slots: list[dict[str, Any]] = []
-        for _ in range(self.min_workers):
-            w = self._spawn_worker()
-            loaded_slots.append({
-                "id": self._next_slot_id,
-                "proc": w["proc"],
-                "conn": w["conn"],
-                "busy": False,
-                "last_used": time.monotonic(),
-            })
-            self._next_slot_id += 1
-        with self._pool_cond:
-            self._slots = loaded_slots
-            self.model = bool(self._slots)
-            self._pool_cond.notify_all()
+            loaded_slots: list[dict[str, Any]] = []
+            try:
+                for _ in range(self.min_workers):
+                    w = self._spawn_worker()
+                    loaded_slots.append({
+                        "id": self._next_slot_id,
+                        "proc": w["proc"],
+                        "conn": w["conn"],
+                        "busy": False,
+                        "last_used": time.monotonic(),
+                    })
+                    self._next_slot_id += 1
+            except Exception:
+                for s in loaded_slots:
+                    self._stop_worker(s)
+                raise
+            with self._pool_cond:
+                if self._unloaded:
+                    aborted = loaded_slots
+                else:
+                    aborted = []
+                    self._slots = loaded_slots
+                    self.model = True if self._slots else None
+                    self._pool_cond.notify_all()
+            for s in aborted:
+                self._stop_worker(s)
 
     def unload(self) -> None:
-        with self._pool_cond:
-            victims = list(self._slots)
-            self._slots.clear()
-            self.model = None
-            self._pool_cond.notify_all()
-        for v in victims:
-            self._stop_worker(v)
-        self._cleanup_cuda()
+        with self._lifecycle_lock:
+            with self._pool_cond:
+                self._unloaded = True
+                victims = list(self._slots)
+                self._slots.clear()
+                self.model = None
+                self._pool_cond.notify_all()
+            for v in victims:
+                self._stop_worker(v)
+            self._cleanup_cuda()
 
     def _acquire_slot(self) -> dict[str, Any]:
         dead_victims: list[dict[str, Any]] = []
         with self._pool_cond:
             while True:
+                if self._unloaded:
+                    raise RuntimeError("OCR model is not loaded.")
                 for slot in list(self._slots):
                     if not slot["busy"]:
                         proc = slot.get("proc")
@@ -452,7 +475,7 @@ class KerasOcrBackend(BaseOcrBackend):
                         slot["busy"] = True
                         slot["last_used"] = time.monotonic()
                         if dead_victims:
-                            self.model = bool(self._slots)
+                            self.model = True if self._slots else None
                         break
                 else:
                     slot = None
@@ -480,20 +503,28 @@ class KerasOcrBackend(BaseOcrBackend):
                 self._pool_cond.notify_all()
             raise
 
+        aborted = False
         with self._pool_cond:
             self._loading_count -= 1
-            new_slot = {
-                "id": self._next_slot_id,
-                "proc": w["proc"],
-                "conn": w["conn"],
-                "busy": True,
-                "last_used": time.monotonic(),
-            }
-            self._next_slot_id += 1
-            self._slots.append(new_slot)
-            self.model = bool(self._slots)
-            self._pool_cond.notify_all()
-            return new_slot
+            if self._unloaded:
+                aborted = True
+                self._pool_cond.notify_all()
+            else:
+                new_slot = {
+                    "id": self._next_slot_id,
+                    "proc": w["proc"],
+                    "conn": w["conn"],
+                    "busy": True,
+                    "last_used": time.monotonic(),
+                }
+                self._next_slot_id += 1
+                self._slots.append(new_slot)
+                self.model = True if self._slots else None
+                self._pool_cond.notify_all()
+                return new_slot
+        if aborted:
+            self._stop_worker(w)
+            raise RuntimeError("OCR model was unloaded.")
 
     def _release_slot(self, slot: dict[str, Any], broken: bool = False) -> None:
         removed = False
@@ -503,7 +534,7 @@ class KerasOcrBackend(BaseOcrBackend):
             if (broken or len(self._slots) > self.max_workers) and slot in self._slots:
                 self._slots.remove(slot)
                 removed = True
-            self.model = bool(self._slots)
+            self.model = True if self._slots else None
             self._pool_cond.notify_all()
         if removed:
             self._stop_worker(slot)
@@ -522,7 +553,7 @@ class KerasOcrBackend(BaseOcrBackend):
                 self._slots.remove(victim)
                 victims.append(victim)
             if victims:
-                self.model = bool(self._slots)
+                self.model = True if self._slots else None
                 self._pool_cond.notify_all()
         for v in victims:
             self._stop_worker(v)
@@ -532,6 +563,8 @@ class KerasOcrBackend(BaseOcrBackend):
         victims: list[dict[str, Any]] = []
         to_load = 0
         with self._pool_cond:
+            if self._unloaded:
+                return
             while len(self._slots) > self.max_workers:
                 victim = next((s for s in reversed(self._slots) if not s["busy"]), None)
                 if victim is None:
@@ -542,29 +575,35 @@ class KerasOcrBackend(BaseOcrBackend):
             if deficit > 0:
                 to_load = deficit
                 self._loading_count += to_load
-            self.model = bool(self._slots)
+            self.model = True if self._slots else None
             self._pool_cond.notify_all()
         for v in victims:
             self._stop_worker(v)
         if to_load > 0:
             new_workers: list[dict[str, Any]] = []
+            discarded: list[dict[str, Any]] = []
             try:
                 for _ in range(to_load):
                     new_workers.append(self._spawn_worker())
             finally:
                 with self._pool_cond:
                     self._loading_count -= to_load
-                    for nw in new_workers:
-                        self._slots.append({
-                            "id": self._next_slot_id,
-                            "proc": nw["proc"],
-                            "conn": nw["conn"],
-                            "busy": False,
-                            "last_used": time.monotonic(),
-                        })
-                        self._next_slot_id += 1
-                    self.model = bool(self._slots)
+                    if self._unloaded:
+                        discarded = new_workers
+                    else:
+                        for nw in new_workers:
+                            self._slots.append({
+                                "id": self._next_slot_id,
+                                "proc": nw["proc"],
+                                "conn": nw["conn"],
+                                "busy": False,
+                                "last_used": time.monotonic(),
+                            })
+                            self._next_slot_id += 1
+                        self.model = True if self._slots else None
                     self._pool_cond.notify_all()
+            for nw in discarded:
+                self._stop_worker(nw)
 
     def pool_stats(self) -> dict[str, Any]:
         with self._pool_cond:
@@ -882,7 +921,8 @@ async def predict(
     max_new_tokens: Optional[int] = None,
     repetition_penalty: Optional[float] = None,
 ) -> dict[str, Any]:
-    if _backend is None or getattr(_backend, "model", None) is None:
+    backend = _backend
+    if backend is None or getattr(backend, "model", None) is None:
         raise HTTPException(status_code=503, detail="OCR model is not loaded.")
 
     raw = await file.read()
@@ -900,9 +940,9 @@ async def predict(
         raise HTTPException(status_code=400, detail="Invalid image file.") from exc
 
     t0 = time.perf_counter()
-    if isinstance(_backend, KerasOcrBackend):
+    if isinstance(backend, KerasOcrBackend):
         result = await asyncio.to_thread(
-            _backend.predict_with_metadata,
+            backend.predict_with_metadata,
             pil_img,
             min_mean_prob=min_mean_prob,
             min_token_prob=min_token_prob,
@@ -917,7 +957,7 @@ async def predict(
     else:
         async with _infer_lock:
             result = await asyncio.to_thread(
-                _backend.predict_with_metadata,
+                backend.predict_with_metadata,
                 pil_img,
                 min_mean_prob=min_mean_prob,
                 min_token_prob=min_token_prob,
@@ -933,7 +973,7 @@ async def predict(
 
     _recent_predictions.appendleft({
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "backend": _backend.name,
+        "backend": backend.name,
         "latency_ms": round(elapsed_ms, 1),
         "latex": result["latex"],
         "confidence": result["confidence"],
@@ -942,7 +982,7 @@ async def predict(
 
     return {
         "latex": result["latex"],
-        "backend": _backend.name,
+        "backend": backend.name,
         "latency_ms": round(elapsed_ms, 1),
         "confidence": result["confidence"],
         "min_token_prob": result["min_token_prob"],
